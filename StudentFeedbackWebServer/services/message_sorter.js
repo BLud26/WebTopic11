@@ -3,7 +3,7 @@ const departments = require('./departments.json')
 const departmentsString = JSON.stringify(departments)
 const config = require('./config')
 
-const genAI = new GoogleGenAI( {GEMINI_API_KEY: config.GEMINI_API_KEY} )
+const genAI = new GoogleGenAI({ apiKey: config.GEMINI_API_KEY })
 
 // Try the request again if Google is overloaded (503), waiting a bit longer each time
 async function generateWithRetry(request, tries = 3) {
