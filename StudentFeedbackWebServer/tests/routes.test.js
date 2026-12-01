@@ -108,4 +108,9 @@ describe('Post feedback form', () => {
         expect(response.text).toContain('No feedback in database.')
     })
 
+    it('displays a message about Azure', async () => {
+        const response = await request(app).get('/')
+        expect(response.text).toContain('Azure')
+    })
+
 })
